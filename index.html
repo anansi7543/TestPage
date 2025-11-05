@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AiMX - 피지컬 AI 기술 실증 및 확산 전문 기업</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="/images/logo/ci_icon.png">
+    <style>
+        .page-section {
+            display: none;
+        }
+        .page-section.active {
+            display: block;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .tech-bg {
+            background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
+        }
+        .solution-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .solution-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="nav-sticky shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="cursor-pointer" onclick="showPage('home')" aria-label="AiMX 홈">
+                        <img
+                            src="/images/logo/logo_basic.png"
+                            alt="AiMX"
+                            width="128" height="32"
+                            class="h-8 w-auto"
+                            loading="eager" decoding="async">
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#" onclick="showPage('home')" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-100">홈</a>
+                        <a href="#" onclick="showPage('about')" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-100">회사소개</a>
+                        <a href="#" onclick="showPage('solutions')" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-100">보유솔루션</a>
+                        <a href="#" onclick="showPage('clients')" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-100">주요고객사</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-indigo-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#" onclick="showPage('home')" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">홈</a>
+                <a href="#" onclick="showPage('about')" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">회사소개</a>
+                <a href="#" onclick="showPage('solutions')" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">보유솔루션</a>
+                <a href="#" onclick="showPage('clients')" class="block px-3 py-2 text-gray-700 hover:text-indigo-600">주요고객사</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page-section active">
+        <!-- Hero Section -->
+        <div class="gradient-bg text-white py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="fade-in">
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-none">
+                        <span class="sr-only">AiMX</span>
+                        <img
+                            src="/images/logo/logo_white.png"
+                            alt=""
+                            class="inline-block h-12 md:h-16 w-auto align-middle"
+                            loading="eager" decoding="async">
+                    </h1>
+                    <h2 class="text-2xl md:text-3xl font-light mb-8">
+                        인공지능과 디지털 트윈을 융합한<br>
+                        <span class="font-semibold">피지컬 AI 기술 실증 및 확산</span>
+                    </h2>
+                    <p class="text-xl mb-10 max-w-3xl mx-auto">
+                        AiMX는 가상환경에서 철저히 검증된 운영 기술을<br>
+                        실제 업무에 신속하고 안전하게 적용하는 것을 목표로 합니다
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="showPage('about')" class="bg-white text-indigo-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition duration-300">
+                            회사소개 보기
+                        </button>
+                        <button onclick="showPage('solutions')" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-indigo-600 transition duration-300">
+                            솔루션 둘러보기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Overview -->
+        <div class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-gray-900 mb-4">핵심 가치</h3>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center p-6 bg-gray-50 rounded-lg">
+                        <div class="text-4xl text-indigo-600 mb-4">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-2">신속한 적용</h4>
+                        <p class="text-gray-600">연구 기술이 현장에서 빠르게 자리잡을 수 있도록</p>
+                    </div>
+                    <div class="text-center p-6 bg-gray-50 rounded-lg">
+                        <div class="text-4xl text-indigo-600 mb-4">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-2">안전한 검증</h4>
+                        <p class="text-gray-600">가상환경에서 철저히 검증된 운영 기술</p>
+                    </div>
+                    <div class="text-center p-6 bg-gray-50 rounded-lg">
+                        <div class="text-4xl text-indigo-600 mb-4">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-2">효율 극대화</h4>
+                        <p class="text-gray-600">예측·시뮬레이션·관제 통합 솔루션</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about-page" class="page-section">
+        <div class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Company Introduction -->
+                <div class="mb-16">
+                    <h1 class="text-4xl font-bold text-center text-gray-900 mb-12">회사소개</h1>
+                    
+                    <div class="grid lg:grid-cols-2 gap-12 items-center mb-16">
+                        <div>
+                            <h2 class="text-3xl font-bold text-gray-900 mb-6">AiMX 기업개요</h2>
+                            <div class="space-y-4 text-lg text-gray-700">
+                                <p>AiMX는 <strong>인공지능과 디지털 트윈을 융합한 피지컬 AI 기술</strong>을 실증하고 확산하기 위해 탄생한 조인트벤처입니다.</p>
+                                <p>AI·디지털 트윈 기술 선도 기업 <strong>YMX</strong>와 AI 특화 교육 기관 <strong>AI캠퍼스</strong>가 힘을 합쳐 설립하였습니다.</p>
+                                <p>AiMX는 연구 기술이 현장에서 빠르게 자리잡을 수 있도록, 가상환경에서 철저히 검증된 운영 기술을 실제 업무에 <strong>신속하고 안전하게 적용</strong>하는 것을 목표로 합니다.</p>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white p-8 rounded-lg">
+                                <h3 class="text-2xl font-bold mb-4">Vision</h3>
+                                <p class="text-lg">피지컬 AI 기술로<br>산업 현장의 혁신을 선도</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Founding Organizations History -->
+                <div class="mb-16">
+                    <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">공동 설립기관 연혁</h2>
+                    <!-- 공동설립기관 연혁: 인터랙티브 타임라인 -->
+                    <div class="timeline-container bg-white p-8 rounded-lg shadow">
+                        <style>
+                            .timeline-wrapper {
+                                position: relative;
+                                max-width: 1200px;
+                                margin: 0 auto;
+                                padding: 40px 0;
+                            }
+
+                            .timeline-line {
+                                position: absolute;
+                                left: 50%;
+                                transform: translateX(-50%);
+                                width: 4px;
+                                height: 100%;
+                                background: linear-gradient(to bottom, #667eea, #764ba2);
+                                border-radius: 2px;
+                            }
+
+                            .timeline-item {
+                                position: relative;
+                                margin: 40px 0;
+                                opacity: 0;
+                                animation: fadeInUp 0.6s ease forwards;
+                            }
+
+                            .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+                            .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+                            .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+                            .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+                            .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+                            .timeline-item:nth-child(6) { animation-delay: 0.6s; }
+
+                            @keyframes fadeInUp {
+                                from {
+                                    opacity: 0;
+                                    transform: translateY(30px);
+                                }
+                                to {
+                                    opacity: 1;
+                                    transform: translateY(0);
+                                }
+                            }
+
+                            .timeline-content {
+                                position: relative;
+                                background: white;
+                                padding: 20px;
+                                border-radius: 12px;
+                                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+                                width: 45%;
+                                transition: all 0.3s ease;
+                            }
+
+                            .timeline-content:hover {
+                                transform: translateY(-5px);
+                                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+                            }
+
+                            .timeline-item.left .timeline-content {
+                                margin-right: auto;
+                                margin-left: 0;
+                            }
+
+                            .timeline-item.right .timeline-content {
+                                margin-left: auto;
+                                margin-right: 0;
+                            }
+
+                            .timeline-item.center .timeline-content {
+                                margin: 0 auto;
+                                width: 60%;
+                                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                                color: white;
+                                text-align: center;
+                            }
+
+                            .timeline-dot {
+                                position: absolute;
+                                left: 50%;
+                                top: 30px;
+                                transform: translateX(-50%);
+                                width: 20px;
+                                height: 20px;
+                                border-radius: 50%;
+                                z-index: 10;
+                            }
+
+                            .timeline-item.left .timeline-dot,
+                            .timeline-item.right .timeline-dot {
+                                background: #667eea;
+                                border: 4px solid white;
+                                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+                            }
+
+                            .timeline-item.center .timeline-dot {
+                                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                                border: 4px solid white;
+                                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+                                width: 30px;
+                                height: 30px;
+                                top: -15px;
+                            }
+
+                            @media (max-width: 768px) {
+                                .timeline-item.center .timeline-dot {
+                                    top: -12px;
+                                    left: 30px;
+                                }
+                            }
+
+                            .company-badge {
+                                display: inline-block;
+                                padding: 4px 12px;
+                                border-radius: 20px;
+                                font-size: 12px;
+                                font-weight: 600;
+                                margin-bottom: 8px;
+                            }
+
+                            .ymx-badge {
+                                background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+                                color: white;
+                            }
+
+                            .ai-campus-badge {
+                                background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+                                color: white;
+                            }
+
+                            .year-badge {
+                                font-size: 18px;
+                                font-weight: 700;
+                                color: #667eea;
+                                margin-bottom: 10px;
+                            }
+
+                            .timeline-title {
+                                font-size: 16px;
+                                font-weight: 600;
+                                margin-bottom: 8px;
+                                color: #1f2937;
+                            }
+
+                            .timeline-description {
+                                font-size: 14px;
+                                color: #6b7280;
+                                line-height: 1.5;
+                            }
+
+                            .joint-venture-title {
+                                font-size: 24px;
+                                font-weight: 700;
+                                margin-bottom: 10px;
+                            }
+
+                            .joint-venture-date {
+                                font-size: 16px;
+                                opacity: 0.9;
+                                margin-bottom: 15px;
+                            }
+
+                            .joint-venture-description {
+                                font-size: 16px;
+                                line-height: 1.6;
+                            }
+
+                            @media (max-width: 768px) {
+                                .timeline-line {
+                                    left: 30px;
+                                }
+                                
+                                .timeline-content {
+                                    width: calc(100% - 60px);
+                                    margin-left: 60px !important;
+                                    margin-right: 0 !important;
+                                }
+                                
+                                .timeline-item.center .timeline-content {
+                                    width: calc(100% - 60px);
+                                    margin-left: 60px !important;
+                                }
+                                
+                                .timeline-dot {
+                                    left: 30px;
+                                }
+                                
+                                .timeline-item.center .timeline-dot {
+                                    left: 30px;
+                                }
+                            }
+                        </style>
+
+                        <div class="timeline-wrapper">
+                            <div class="timeline-line"></div>
+                            
+                            <!-- 2025년 조인트벤처 설립 -->
+                            <div class="timeline-item center">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="joint-venture-title">🤝 AiMX 조인트벤처 설립</div>
+                                    <div class="joint-venture-date">2025년 7월</div>
+                                    <div class="joint-venture-description">
+                                        YMX와 AI캠퍼스가 합력하여<br>
+                                        피지컬 AI 기술 실증 및 확산을 위한<br>
+                                        혁신적인 조인트벤처 출범
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2025년 -->
+                            <div class="timeline-item left">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="company-badge ymx-badge">YMX</div>
+                                    <div class="year-badge">2025</div>
+                                    <div class="timeline-description">
+                                    • '2025 ICT기금 넥스트 어워즈' ESG분야 과기부 장관상 수상<br>
+                                    • 국립세종수목원 AI·디지털 트윈 기반 안전 통합관제 구축<br>
+                                    • 코레일 AI융합형 통합정비 공정 메타버스 플랫폼 구축<br>
+                                    • '액센츄어 싱가포르' & 글로벌 방산 기업 '큐빅 코퍼레이션' MOU 체결<br>
+                                    • 싱가포르 에듀케이션 센터 그룹(SECG) MOU 체결
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item right">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="company-badge ai-campus-badge">AI캠퍼스</div>
+                                    <div class="year-badge">2025</div>
+                                    <div class="timeline-description">
+                                    • KDT선도기업아카데미 ‘LG전자’ ‘동아일보’ 파트너기관<br>
+                                    • KBC창사30주년 기념 특별교양강좌 20강(7월~10월)<br>
+                                    • 광주인적자원개발위원회’-산업구조변화대응 등 특화훈련’사업 선정<br>
+                                    • 한국과학창의재단 ’25 디지털새싹, 찾아가는 학교 컨설팅’ 전국 운영<br>
+                                    • 광주광역시 5개 구 공직자 대상 ‘생성형 AI’ ‘빅데이터 분석＇교육
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2024년 -->
+                            <div class="timeline-item left">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="company-badge ymx-badge">YMX</div>
+                                    <div class="year-badge">2024</div>
+                                    <div class="timeline-description">
+                                    • 싱가포르 현지 법인 YMX Singapore PTE LTD 설립<br>
+                                    • 삼성전자 옴니버스 기반 디지털 트윈 시뮬레이터 구축<br>
+                                    • ‘XR-디지털 트윈 국제학술대회‘ 솔루션 부분 우수상 수상<br>
+                                    • 정부세종청사체육관 디지털 트윈 기반 국민 안전 통합 플랫폼 구축<br>
+                                    • ‘CES 2024’ LVCC 센트럴홀 전시 참가
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item right">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="company-badge ai-campus-badge">AI캠퍼스</div>
+                                    <div class="year-badge">2024</div>
+                                    <div class="timeline-description">
+                                    • 한국과학창의재단 '2024년 찾아가는 학교 컨설팅' 운영<br>
+                                    • KDT선도기업아카데미 'LG전자 DX School' 파트너기관<br>
+                                    • 스마트인재개발원, 강사/교육운영/커리큘럼개발 용역<br>
+                                    • 생산기술원, LS그룹, 두산인프라코어 등 기업재직자 교육<br>
+                                    • 고용노동부장관 표창 - 신기술·산업전환 대응 직업훈련교사 부문
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2023년 -->
+                            <div class="timeline-item left">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="company-badge ymx-badge">YMX</div>
+                                    <div class="year-badge">2023</div>
+                                    <div class="timeline-description">
+                                    • 과학기술정보통신부 디지털 트윈 이노베이션 어워드 우수상 수상<br>
+                                    • 시리즈A 투자 유치 (53억 원)<br>
+                                    • 현대자동차 제조공정 디지털 트윈 구축<br>
+                                    • KISTI(한국과학기술정보연구훤) '개방형 XR 플랫폼' 구축 "최초 표준화"
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item right">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="company-badge ai-campus-badge">AI캠퍼스</div>
+                                    <div class="year-badge">2023</div>
+                                    <div class="timeline-description">
+                                    • 고용노동부장관 표창 - 신기술·산업전환 대응 직업훈련 공로<br>
+                                    • 조선대, 호남대, 계명대 등 교직원 역량강화 및 빅데이터 분석 교육<br>
+                                    • 인공지능사관학교 - Pre-Training 운영·강사·커리큘럼 연구 지원<br>
+                                    • 인공지능 빅데이터 학원 개설- 초·중급 단과반 운영
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2019년 -->
+                            <div class="timeline-item right">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="company-badge ai-campus-badge">AI캠퍼스</div>
+                                    <div class="year-badge">2019</div>
+                                    <div class="timeline-title">AI캠퍼스 설립</div>
+                                    <div class="timeline-description">
+                                    AI 전문 교육기관으로 설립<br>
+                                    인공지능 분야 전문 인재 양성 시작
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2018년 -->
+                            <div class="timeline-item left">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="company-badge ymx-badge">YMX</div>
+                                    <div class="year-badge">2018</div>
+                                    <div class="timeline-title">YMX 설립</div>
+                                    <div class="timeline-description">
+                                    메타버스 및 디지털트윈 기술 전문기업으로 설립<br>
+                                    XR/VR 기술 개발 시작
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AiMX Establishment -->
+                <div class="bg-gradient-to-r from-indigo-50 to-purple-50 p-8 rounded-lg">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">AiMX 조인트벤처 설립</h3>
+                        <p class="text-lg text-gray-700 mb-6">
+                            두 기관의 전문성을 결합하여 피지컬 AI 기술의 실증과 확산을 목표로 하는<br>
+                            혁신적인 조인트벤처를 출범시켰습니다.
+                        </p>
+                        <div class="flex justify-center items-center space-x-4">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold text-2xl mb-2">Y</div>
+                                <div class="text-sm font-semibold">YMX</div>
+                                <div class="text-xs text-gray-600">기술 전문성</div>
+                            </div>
+                            <div class="text-4xl text-gray-400">+</div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold text-2xl mb-2">A</div>
+                                <div class="text-sm font-semibold">AI캠퍼스</div>
+                                <div class="text-xs text-gray-600">교육 인프라</div>
+                            </div>
+                            <div class="text-4xl text-gray-400">=</div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-lg mb-2">
+                                    AiMX
+                                </div>
+                                <div class="text-sm font-semibold">AiMX</div>
+                                <div class="text-xs text-gray-600">조인트벤처</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Solutions Page -->
+    <div id="solutions-page" class="page-section">
+        <div class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="text-4xl font-bold text-center text-gray-900 mb-4">보유 솔루션</h1>
+                <p class="text-xl text-center text-gray-600 mb-16">AiMX가 보유한 5대 핵심 솔루션으로 산업 현장의 디지털 혁신을 실현합니다</p>
+
+                <div class="space-y-16">
+                    <!-- MXspace -->
+                    <div class="solution-card bg-gradient-to-r from-blue-50 to-indigo-50 p-8 rounded-lg">
+                        <div class="grid lg:grid-cols-2 gap-8 items-center">
+                            <div>
+                                <h3 class="text-3xl font-bold text-gray-900 mb-4">MXspace</h3>
+                                <p class="text-lg text-gray-700 mb-4">산업 현장과 연결된 가상 업무 공간 플랫폼</p>
+                                <div class="space-y-3">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>ERP/MES/SCADA/PLM/CRM 연동</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>3D 데이터 실시간 공유 및 협업</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>음성·텍스트·AR 뷰어 지원</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>다국어 지원 및 센서-KPI 오버레이</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="order-2 lg:order-1">
+                                <img src="/images/solutions/space.png"
+                                    alt="MXspace 적용 사례"
+                                    width="1200" height="800"
+                                    class="w-full h-auto rounded-lg shadow block"
+                                    loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MXview -->
+                    <div class="solution-card bg-gradient-to-r from-green-50 to-emerald-50 p-8 rounded-lg">
+                        <div class="grid lg:grid-cols-2 gap-8 items-center">
+                            <div class="order-2 lg:order-1">
+                                <img
+                                    src="/images/solutions/view.png"
+                                    alt="BIM 기반 솔루션(MXview) 적용 사례"
+                                    width="1200" height="800"
+                                    class="w-full h-auto rounded-lg shadow-lg block"
+                                    loading="lazy" decoding="async">
+                            </div>
+                            <div class="order-1 lg:order-2">
+                                <h3 class="text-3xl font-bold text-gray-900 mb-4">MXview</h3>
+                                <p class="text-lg text-gray-700 mb-4">BIM 기반 건설관리·품질관리 솔루션</p>
+                                <div class="space-y-3">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>BIM 데이터 경량화 기술</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>AR 네비게이션 시스템</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>설계-시공 불일치 AI 탐지</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>실시간 품질 모니터링</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MXdts -->
+                    <div class="solution-card bg-gradient-to-r from-purple-50 to-violet-50 p-8 rounded-lg">
+                        <div class="grid lg:grid-cols-2 gap-8 items-center">
+                            <div>
+                                <h3 class="text-3xl font-bold text-gray-900 mb-4">MXdts</h3>
+                                <p class="text-lg text-gray-700 mb-4">디지털 트윈 시뮬레이터 설비공정 관리</p>
+                                <div class="space-y-3">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>AR 기반 설비 셋업</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>2D/3D 모델링 시스템</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>상태 변화 실시간 모니터링</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>품질 예측 및 자동 리포트</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="order-2 lg:order-1">
+                                <img src="/images/solutions/dts.png"
+                                    alt="MXdts 적용 사례"
+                                    width="1200" height="800"
+                                    class="w-full h-auto rounded-lg shadow block"
+                                    loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MXAi -->
+                    <div class="solution-card bg-gradient-to-r from-orange-50 to-red-50 p-8 rounded-lg">
+                        <div class="grid lg:grid-cols-2 gap-8 items-center">
+                            <div class="order-2 lg:order-1">
+                                <img
+                                    src="/images/solutions/ai.png"
+                                    alt="MXai 이미지"
+                                    width="1200" height="800"
+                                    class="w-full h-auto rounded-lg shadow-lg block"
+                                    loading="lazy" decoding="async">
+                            </div>
+                            <div class="order-1 lg:order-2">
+                                <h3 class="text-3xl font-bold text-gray-900 mb-4">MXAi</h3>
+                                <p class="text-lg text-gray-700 mb-4">전사형 AI 오케스트레이션</p>
+                                <div class="space-y-3">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>챗봇(대민) 서비스</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>회의 자동화 시스템</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>멀티 에이전트 관리</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>표준 API/RAG 및 온프레미스 지원</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MXIoT -->
+                    <div class="solution-card bg-gradient-to-r from-teal-50 to-cyan-50 p-8 rounded-lg">
+                        <div class="grid lg:grid-cols-2 gap-8 items-center">
+                            <div>
+                                <h3 class="text-3xl font-bold text-gray-900 mb-4">MXIoT</h3>
+                                <p class="text-lg text-gray-700 mb-4">엣지 AIoT 허브</p>
+                                <div class="space-y-3">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>온디바이스 데이터 수집·보정·저장</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>ML 기반 신호 보정</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>분산합의·불가역 기록 보장</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>네트워크 장애 시 데이터 무손실</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="order-2 lg:order-1">
+                                <img src="/images/solutions/iot.png"
+                                    alt="MXIoT 이미지"
+                                    width="1200" height="800"
+                                    class="w-full h-auto rounded-lg shadow block"
+                                    loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clients Page -->
+    <div id="clients-page" class="page-section">
+        <div class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="text-4xl font-bold text-center text-gray-900 mb-4">주요 고객사 및 협력사</h1>
+                <p class="text-xl text-center text-gray-600 mb-16">AiMX는 각 산업 분야의 글로벌 리더 기업들과 협업하고 있습니다</p>
+                    <div class="grid lg:grid-cols-2 gap-12">
+                        <div class="lg:col-span-2">
+                            <img src="/images/co/1.png"
+                                alt="AiMX 주요 고객사 및 협력사"
+                                class="w-full h-auto rounded-lg shadow" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 개인정보처리방침 섹션 -->
+    <section id="privacy-page" class="page-section">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <h1 class="text-4xl font-bold text-center text-gray-900 mb-4">개인정보처리방침</h1>
+        <div class="mt-8 prose max-w-none">
+        <p>본문내용</p>
+        </div>
+    </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">
+                        <img
+                            src="/images/logo/logo_white.png"
+                            alt="AiMX"
+                            class="h-6 w-auto inline-block align-middle"
+                            loading="eager" decoding="async">
+                    </h3>
+                    <p class="text-gray-300 mb-4">피지컬 AI 기술 실증 및 확산 전문 기업</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">솔루션</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" onclick="showPage('solutions')" class="hover:text-white">MXspace</a></li>
+                        <li><a href="#" onclick="showPage('solutions')" class="hover:text-white">MXview</a></li>
+                        <li><a href="#" onclick="showPage('solutions')" class="hover:text-white">MXdts</a></li>
+                        <li><a href="#" onclick="showPage('solutions')" class="hover:text-white">MXAi</a></li>
+                        <li><a href="#" onclick="showPage('solutions')" class="hover:text-white">MXIoT</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">문의</h4>
+                    <div class="text-gray-300 space-y-2">
+                        <p><i class="fas fa-envelope mr-2"></i>admin@aimx.it</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i>(본사) 광주광역시 동구 중앙로 196, 5층 503호, (서울) 서울시 마포구 양화로 85 동현빌딩 5층</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p class="inline-flex items-center gap-3 text-sm">
+                    <span>&copy; 2025 AiMX. All rights reserved.</span>
+                    <a href="#" onclick="showPage('privacy')"
+                        class="underline underline-offset-2 hover:text-white">
+                        개인정보처리방침
+                    </a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId + '-page').classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Close mobile menu if open
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Smooth animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.solution-card').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
+    <script id="html_badge_script1">
+        window.__genspark_remove_badge_link = "https://www.genspark.ai/api/html_badge/" +
+            "remove_badge?token=To%2FBnjzloZ3UfQdcSaYfDnS8YDvJQg%2FOiOO3Z8WyClWbfFnfycO8BKeMj5i9dAuPUvvPylk02mppniSeHaNcehNyRSeyNOznWHgt6YHXanBNZDqZ3KgbDDZ%2BAV7C99FZMuxbuj50eV0SoVXTCKr%2BEAJYT6fD3C5mIdfr67gOxg0BTIOaMc1VtvJuuAAnSteMsIyOwFB6iH%2BmKnFjON303SotktaDetuv%2BoRo8poVNDHPOnR8Wm5ZzU%2BPy4KIQIOtqpKWEVKTpnk8CJR7m7ErqzW01VX8Eq7RDMm6wIDzVqKNEPEtUHhS0hICqFlK%2FdWB1anJbkwg17mQOmnspM%2F9s0iXC0ZEE3PG%2BQntOAPahKVEZV1hK%2Fw9PPO7zkBsBkYXk7UQkqtCBPh6fqmqL7h3uPt8hhT63R%2BJynu01fJ9eDwRSaIpmpF6Fszan5LJe8HeVNfYeGeOUKjku0ZNeFna%2B%2F5BAbFI1klpN%2FA7pV95dj13%2BcZaEHsSQc26WNribzjVVTZCsxscYhlt763d9SQEqQ%3D%3D";
+        window.__genspark_locale = "ko-KR";
+        window.__genspark_token = "To/BnjzloZ3UfQdcSaYfDnS8YDvJQg/OiOO3Z8WyClWbfFnfycO8BKeMj5i9dAuPUvvPylk02mppniSeHaNcehNyRSeyNOznWHgt6YHXanBNZDqZ3KgbDDZ+AV7C99FZMuxbuj50eV0SoVXTCKr+EAJYT6fD3C5mIdfr67gOxg0BTIOaMc1VtvJuuAAnSteMsIyOwFB6iH+mKnFjON303SotktaDetuv+oRo8poVNDHPOnR8Wm5ZzU+Py4KIQIOtqpKWEVKTpnk8CJR7m7ErqzW01VX8Eq7RDMm6wIDzVqKNEPEtUHhS0hICqFlK/dWB1anJbkwg17mQOmnspM/9s0iXC0ZEE3PG+QntOAPahKVEZV1hK/w9PPO7zkBsBkYXk7UQkqtCBPh6fqmqL7h3uPt8hhT63R+Jynu01fJ9eDwRSaIpmpF6Fszan5LJe8HeVNfYeGeOUKjku0ZNeFna+/5BAbFI1klpN/A7pV95dj13+cZaEHsSQc26WNribzjVVTZCsxscYhlt763d9SQEqQ==";
+    </script>
+    
+    <script id="html_notice_dialog_script" src="https://www.genspark.ai/notice_dialog.js"></script>
+    
